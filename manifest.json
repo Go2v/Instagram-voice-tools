@@ -1,0 +1,38 @@
+{
+  "name": "Instagram Voice Tools",
+  "description": "Speed control and transcription for Instagram voice messages.",
+  "version": "2.0",
+  "manifest_version": 3,
+  "icons": {
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://cdn.fbsbx.com/*",
+    "https://*.fbsbx.com/*",
+    "https://quillbot.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "run_at": "document_start",
+      "js": ["injector.js"],
+      "matches": [
+        "https://instagram.com/*",
+        "https://www.instagram.com/*"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["main.js"],
+      "matches": [
+        "https://instagram.com/*",
+        "https://www.instagram.com/*"
+      ]
+    }
+  ]
+}
